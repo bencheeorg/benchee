@@ -20,13 +20,15 @@ for {module, moduledoc} <- [{Benchee, elixir_doc}, {:benchee, erlang_doc}] do
     alias Benchee.Formatter
 
     @doc """
-    Run benchmark jobs defined by a map and optionally provide configuration
-    options.
+    Run benchmark jobs defined by a map or a list of name/job pairs and
+    optionally provide configuration options.
 
     Benchmarks are defined as a map where the keys are a name for the given
-    function and the values are the functions to benchmark. Users can configure
-    the run by passing a keyword list as the second argument. For more
-    information on configuration see `Benchee.Configuration.init/1`.
+    function and the values are the functions to benchmark. A list of
+    `{name, job}` tuples is also supported, including a keyword list when
+    the names are atoms. Users can configure the run by passing a keyword
+    list as the second argument. For more information on configuration see
+    `Benchee.Configuration.init/1`.
 
     ## Examples
 
@@ -39,7 +41,7 @@ for {module, moduledoc} <- [{Benchee, elixir_doc}, {:benchee, erlang_doc}] do
           time: 3
         )
     """
-    @spec run(map, keyword) :: Benchee.Suite.t()
+    @spec run(map | [{term(), Benchee.Scenario.to_benchmark()}], keyword) :: Benchee.Suite.t()
     def run(jobs, config \\ []) when is_list(config) do
       config
       |> Benchee.init()
